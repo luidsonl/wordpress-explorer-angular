@@ -8,5 +8,5 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('users-filter-angular');
+  protected readonly title = signal('wordpress-explorer');
 }

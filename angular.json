@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "users-filter-angular": {
+    "wordpress-explorer": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -61,10 +61,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "users-filter-angular:build:production"
+              "buildTarget": "wordpress-explorer:build:production"
             },
             "development": {
-              "buildTarget": "users-filter-angular:build:development"
+              "buildTarget": "wordpress-explorer:build:development"
             }
           },
           "defaultConfiguration": "development"

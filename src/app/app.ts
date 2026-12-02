@@ -3,10 +3,10 @@ import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
+  standalone: false
 })
-export class App {
-  protected readonly title = signal('wordpress-explorer');
+export class AppComponent {
+  protected readonly title = signal('Wordpress explorer');
 }

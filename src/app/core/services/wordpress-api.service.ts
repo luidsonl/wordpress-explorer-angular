@@ -25,12 +25,19 @@ export class WordpressApiService {
   }
 
   private normalizeSiteUrl(siteUrl: string): string {
-    const trimmed = siteUrl.trim().replace(/\/+$/, '');
+    const trimmed = siteUrl.trim();
 
-    if (/^https?:\/\//i.test(trimmed)) {
-      return trimmed;
+    if (!trimmed) {
+      return '';
     }
 
-    return `https://${trimmed}`;
+    const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+
+    try {
+      const url = new URL(withProtocol);
+      return url.origin;
+    } catch {
+      return withProtocol.replace(/\/+$/, '');
+    }
   }
 }

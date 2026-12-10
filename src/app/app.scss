@@ -6,5 +6,9 @@
 
 .content {
   flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
   padding: 16px;
+  box-sizing: border-box;
 }

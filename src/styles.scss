@@ -1,1 +1,31 @@
 /* You can add global styles to this file, and also import other style files */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.post-excerpt img,
+.post-excerpt video,
+.post-excerpt iframe,
+.post-content img,
+.post-content video,
+.post-content iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+.post-excerpt figure,
+.post-content figure {
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+
+

@@ -1,6 +1,12 @@
 .header {
-  padding: 16px;
   border-bottom: 1px solid #ccc;
+}
+
+.header-content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
 }
 
 .brand {

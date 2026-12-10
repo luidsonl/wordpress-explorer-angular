@@ -1,6 +1,6 @@
 <section class="posts-page">
   <div class="search">
-    <label class="search-label" for="site-url">URL do site WordPress</label>
+    <label class="search-label" for="site-url">WordPress site URL</label>
     <div class="search-controls">
       <input
         id="site-url"
@@ -9,10 +9,10 @@
         [value]="siteUrl()"
         (input)="onSiteUrlChange($any($event.target).value)"
         (keyup.enter)="loadPosts()"
-        placeholder="https://exemplo.com"
+        placeholder="https://example.com"
       />
       <button class="search-button" type="button" (click)="loadPosts()" [disabled]="loading()">
-        {{ loading() ? 'Carregando...' : 'Buscar posts' }}
+        {{ loading() ? 'Loading...' : 'Load posts' }}
       </button>
     </div>
   </div>
@@ -22,21 +22,21 @@
   }
 
   @if (loading()) {
-    <p class="status">Carregando posts...</p>
+    <p class="status">Loading posts...</p>
   }
 
   @if (!loading() && searched() && posts().length === 0 && !error()) {
-    <p class="status">Nenhum post encontrado.</p>
+    <p class="status">No posts found.</p>
   }
 
   <ul class="posts-list">
     @for (post of posts(); track post.id) {
       <li class="post-card">
         <h2 class="post-title" [innerHTML]="post.title.rendered"></h2>
-        <p class="post-date">{{ post.date | date: 'dd/MM/yyyy' }}</p>
+        <p class="post-date">{{ post.date | date: 'MM/dd/yyyy' }}</p>
         <div class="post-excerpt" [innerHTML]="post.excerpt.rendered"></div>
         <a class="post-link" [routerLink]="['/post', post.id]" [queryParams]="{ site: siteUrl() }">
-          Ver post
+          View post
         </a>
       </li>
     }

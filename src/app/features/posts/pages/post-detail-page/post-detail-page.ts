@@ -27,7 +27,7 @@ export class PostDetailPage implements OnInit {
       this.siteUrl.set(siteUrl);
 
       if (!siteUrl || !id) {
-        this.error.set('Post não encontrado. Volte e selecione um post.');
+        this.error.set('Post not found. Go back and select a post.');
         return;
       }
 
@@ -45,7 +45,7 @@ export class PostDetailPage implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.error.set('Não foi possível carregar o post.');
+        this.error.set('Could not load the post.');
         this.loading.set(false);
       },
     });

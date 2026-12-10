@@ -1,8 +1,8 @@
 <section class="post-detail">
-  <a class="back-link" routerLink="/" [queryParams]="{ site: siteUrl() }">Voltar para a lista</a>
+  <a class="back-link" routerLink="/" [queryParams]="{ site: siteUrl() }">Back to list</a>
 
   @if (loading()) {
-    <p class="status">Carregando post...</p>
+    <p class="status">Loading post...</p>
   }
 
   @if (error()) {
@@ -12,12 +12,12 @@
   @if (post(); as currentPost) {
     <article class="post">
       <h1 class="post-title" [innerHTML]="currentPost.title.rendered"></h1>
-      <p class="post-date">{{ currentPost.date | date: 'dd/MM/yyyy' }}</p>
+      <p class="post-date">{{ currentPost.date | date: 'MM/dd/yyyy' }}</p>
 
       <div class="post-content" [innerHTML]="currentPost.content.rendered"></div>
 
       <a class="post-link" [href]="currentPost.link" target="_blank" rel="noopener noreferrer">
-        Ver no site original
+        View on original site
       </a>
     </article>
   }

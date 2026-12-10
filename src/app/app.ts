@@ -7,6 +7,6 @@ import { Component, signal } from '@angular/core';
   standalone: false,
 })
 export class AppComponent {
-  protected readonly title = signal('Wordpress explorer');
+  protected readonly title = signal('WordPress Explorer');
 }
 

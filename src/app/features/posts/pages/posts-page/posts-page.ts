@@ -39,7 +39,7 @@ export class PostsPage implements OnInit {
     const siteUrl = this.siteUrl().trim();
 
     if (!siteUrl) {
-      this.error.set('Informe a URL do site WordPress.');
+      this.error.set('Enter a WordPress site URL.');
       this.posts.set([]);
       this.searched.set(false);
       return;
@@ -62,7 +62,7 @@ export class PostsPage implements OnInit {
       error: () => {
         this.posts.set([]);
         this.error.set(
-          'Não foi possível carregar os posts. Verifique a URL e se a API do WordPress está acessível.'
+          'Could not load posts. Check the URL and make sure the WordPress API is accessible.'
         );
         this.loading.set(false);
       },

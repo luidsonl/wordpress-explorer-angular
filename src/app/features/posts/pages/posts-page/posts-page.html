@@ -1,0 +1,44 @@
+<section class="posts-page">
+  <div class="search">
+    <label class="search-label" for="site-url">URL do site WordPress</label>
+    <div class="search-controls">
+      <input
+        id="site-url"
+        class="search-input"
+        type="url"
+        [value]="siteUrl()"
+        (input)="onSiteUrlChange($any($event.target).value)"
+        (keyup.enter)="loadPosts()"
+        placeholder="https://exemplo.com"
+      />
+      <button class="search-button" type="button" (click)="loadPosts()" [disabled]="loading()">
+        {{ loading() ? 'Carregando...' : 'Buscar posts' }}
+      </button>
+    </div>
+  </div>
+
+  @if (error()) {
+    <p class="status status-error">{{ error() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="status">Carregando posts...</p>
+  }
+
+  @if (!loading() && searched() && posts().length === 0 && !error()) {
+    <p class="status">Nenhum post encontrado.</p>
+  }
+
+  <ul class="posts-list">
+    @for (post of posts(); track post.id) {
+      <li class="post-card">
+        <h2 class="post-title" [innerHTML]="post.title.rendered"></h2>
+        <p class="post-date">{{ post.date | date: 'dd/MM/yyyy' }}</p>
+        <div class="post-excerpt" [innerHTML]="post.excerpt.rendered"></div>
+        <a class="post-link" [routerLink]="['/post', post.id]" [queryParams]="{ site: siteUrl() }">
+          Ver post
+        </a>
+      </li>
+    }
+  </ul>
+</section>

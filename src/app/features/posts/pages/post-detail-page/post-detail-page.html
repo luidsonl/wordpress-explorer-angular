@@ -1,0 +1,24 @@
+<section class="post-detail">
+  <a class="back-link" routerLink="/" [queryParams]="{ site: siteUrl() }">Voltar para a lista</a>
+
+  @if (loading()) {
+    <p class="status">Carregando post...</p>
+  }
+
+  @if (error()) {
+    <p class="status status-error">{{ error() }}</p>
+  }
+
+  @if (post(); as currentPost) {
+    <article class="post">
+      <h1 class="post-title" [innerHTML]="currentPost.title.rendered"></h1>
+      <p class="post-date">{{ currentPost.date | date: 'dd/MM/yyyy' }}</p>
+
+      <div class="post-content" [innerHTML]="currentPost.content.rendered"></div>
+
+      <a class="post-link" [href]="currentPost.link" target="_blank" rel="noopener noreferrer">
+        Ver no site original
+      </a>
+    </article>
+  }
+</section>

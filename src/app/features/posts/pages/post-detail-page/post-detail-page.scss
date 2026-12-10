@@ -1,0 +1,45 @@
+.post-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.back-link {
+  font-size: 14px;
+}
+
+.status {
+  margin: 0;
+}
+
+.status-error {
+  color: #b00020;
+}
+
+.post {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.post-title {
+  margin: 0;
+}
+
+.post-date {
+  margin: 0;
+  font-size: 14px;
+}
+
+.post-content {
+  line-height: 1.5;
+}
+
+.post-content :where(img) {
+  max-width: 100%;
+  height: auto;
+}
+
+.post-link {
+  font-size: 14px;
+}

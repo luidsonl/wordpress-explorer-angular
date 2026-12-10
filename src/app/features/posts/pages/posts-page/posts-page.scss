@@ -1,0 +1,65 @@
+.posts-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.search-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1;
+  padding: 8px;
+}
+
+.search-button {
+  padding: 8px 12px;
+}
+
+.status {
+  margin: 0;
+}
+
+.status-error {
+  color: #b00020;
+}
+
+.posts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.post-card {
+  border: 1px solid #ccc;
+  padding: 12px;
+}
+
+.post-title {
+  margin: 0 0 4px;
+}
+
+.post-date {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.post-excerpt {
+  margin: 0 0 8px;
+}
+
+.post-link {
+  font-size: 14px;
+}

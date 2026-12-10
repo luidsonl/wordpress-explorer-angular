@@ -14,6 +14,11 @@ export class PostDetailPage implements OnInit {
   protected readonly loading = signal(false);
   protected readonly error = signal('');
   protected readonly siteUrl = signal('');
+  protected readonly page = signal(1);
+
+  protected getPostImage(post: WordPressPost): string {
+    return post._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? '';
+  }
 
   constructor(
     private route: ActivatedRoute,
@@ -24,7 +29,9 @@ export class PostDetailPage implements OnInit {
     this.route.paramMap.subscribe((params) => {
       const id = Number(params.get('id'));
       const siteUrl = this.route.snapshot.queryParamMap.get('site') ?? '';
+      const page = Number(this.route.snapshot.queryParamMap.get('page') ?? '1');
       this.siteUrl.set(siteUrl);
+      this.page.set(Number.isFinite(page) && page > 0 ? page : 1);
 
       if (!siteUrl || !id) {
         this.error.set('Post not found. Go back and select a post.');

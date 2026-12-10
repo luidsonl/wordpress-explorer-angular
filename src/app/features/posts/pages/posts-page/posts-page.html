@@ -8,13 +8,27 @@
         type="url"
         [value]="siteUrl()"
         (input)="onSiteUrlChange($any($event.target).value)"
-        (keyup.enter)="loadPosts()"
+        (keyup.enter)="loadPosts(1)"
         placeholder="https://example.com"
       />
-      <button class="search-button" type="button" (click)="loadPosts()" [disabled]="loading()">
+      <button class="search-button" type="button" (click)="loadPosts(1)" [disabled]="loading()">
         {{ loading() ? 'Loading...' : 'Load posts' }}
       </button>
     </div>
+
+    <details class="suggestions">
+      <summary class="suggestions-summary">Suggested sites</summary>
+      <ul class="suggestions-list">
+        @for (site of suggestedSites; track site.url) {
+          <li class="suggestions-item">
+            <button type="button" class="suggestion-button" (click)="selectSite(site.url)">
+              {{ site.name }}
+            </button>
+            <span class="suggestion-url">{{ site.url }}</span>
+          </li>
+        }
+      </ul>
+    </details>
   </div>
 
   @if (error()) {
@@ -29,16 +43,79 @@
     <p class="status">No posts found.</p>
   }
 
+  @if (!loading() && posts().length > 0) {
+    <p class="status">
+      {{ totalPosts() }} posts found. Page {{ currentPage() }} of {{ totalPages() }}.
+    </p>
+  }
+
+  @if (totalPages() > 1) {
+    <nav class="pagination" aria-label="Posts pagination top">
+      <button
+        class="pagination-button"
+        type="button"
+        (click)="previousPage()"
+        [disabled]="currentPage() === 1 || loading()"
+      >
+        Previous
+      </button>
+      <span class="pagination-info">Page {{ currentPage() }} of {{ totalPages() }}</span>
+      <button
+        class="pagination-button"
+        type="button"
+        (click)="nextPage()"
+        [disabled]="currentPage() === totalPages() || loading()"
+      >
+        Next
+      </button>
+    </nav>
+  }
+
   <ul class="posts-list">
     @for (post of posts(); track post.id) {
-      <li class="post-card">
-        <h2 class="post-title" [innerHTML]="post.title.rendered"></h2>
-        <p class="post-date">{{ post.date | date: 'MM/dd/yyyy' }}</p>
-        <div class="post-excerpt" [innerHTML]="post.excerpt.rendered"></div>
-        <a class="post-link" [routerLink]="['/post', post.id]" [queryParams]="{ site: siteUrl() }">
-          View post
+      <li class="post-item">
+        <a
+          class="post-card"
+          [routerLink]="['/post', post.id]"
+          [queryParams]="{ site: siteUrl(), page: currentPage() }"
+        >
+          <div class="post-body">
+            <p class="post-date">{{ post.date | date: 'MM/dd/yyyy' }}</p>
+            <h2 class="post-title" [innerHTML]="post.title.rendered"></h2>
+            <div class="post-excerpt" [innerHTML]="post.excerpt.rendered"></div>
+          </div>
+
+          <div class="post-image">
+            @if (getPostImage(post); as imageUrl) {
+              <img class="post-image-media" [src]="imageUrl" [alt]="post.title.rendered" loading="lazy" />
+            } @else {
+              <div class="post-image-placeholder">No image</div>
+            }
+          </div>
         </a>
       </li>
     }
   </ul>
+
+  @if (totalPages() > 1) {
+    <nav class="pagination" aria-label="Posts pagination bottom">
+      <button
+        class="pagination-button"
+        type="button"
+        (click)="previousPage()"
+        [disabled]="currentPage() === 1 || loading()"
+      >
+        Previous
+      </button>
+      <span class="pagination-info">Page {{ currentPage() }} of {{ totalPages() }}</span>
+      <button
+        class="pagination-button"
+        type="button"
+        (click)="nextPage()"
+        [disabled]="currentPage() === totalPages() || loading()"
+      >
+        Next
+      </button>
+    </nav>
+  }
 </section>

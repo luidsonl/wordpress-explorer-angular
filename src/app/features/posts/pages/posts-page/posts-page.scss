@@ -25,6 +25,35 @@
   padding: 8px 12px;
 }
 
+.suggestions-summary {
+  cursor: pointer;
+}
+
+.suggestions-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.suggestions-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.suggestion-button {
+  padding: 4px 8px;
+}
+
+.suggestion-url {
+  font-size: 14px;
+  word-break: break-all;
+}
+
 .status {
   margin: 0;
 }
@@ -39,16 +68,26 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
+}
+
+.post-item {
+  min-width: 0;
 }
 
 .post-card {
+  display: flex;
+  flex-direction: column;
   border: 1px solid #ccc;
-  padding: 12px;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
 }
 
-.post-title {
-  margin: 0 0 4px;
+.post-body {
+  flex: 1;
+  padding: 16px;
+  min-width: 0;
 }
 
 .post-date {
@@ -56,8 +95,12 @@
   font-size: 14px;
 }
 
-.post-excerpt {
+.post-title {
   margin: 0 0 8px;
+}
+
+.post-excerpt {
+  margin: 0;
 }
 
 .post-excerpt :where(img) {
@@ -65,6 +108,68 @@
   height: auto;
 }
 
-.post-link {
+.post-image {
+  flex: 1;
+  min-width: 0;
+  min-height: 220px;
+  border-top: 1px solid #ccc;
+}
+
+.post-image-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+}
+
+.post-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  height: 100%;
+  padding: 16px;
   font-size: 14px;
+}
+
+.pagination {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.pagination-button {
+  padding: 8px 12px;
+}
+
+.pagination-info {
+  font-size: 14px;
+}
+
+@media (min-width: 700px) {
+  .post-card {
+    flex-direction: row;
+  }
+
+  .post-item:nth-child(even) .post-card {
+    flex-direction: row-reverse;
+  }
+
+  .post-body,
+  .post-image {
+    width: 50%;
+  }
+
+  .post-image {
+    border-top: 0;
+    border-left: 1px solid #ccc;
+  }
+
+  .post-item:nth-child(even) .post-image {
+    border-left: 0;
+    border-right: 1px solid #ccc;
+  }
 }

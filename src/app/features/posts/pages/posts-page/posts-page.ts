@@ -20,7 +20,6 @@ export class PostsPage implements OnInit {
   protected readonly totalPosts = signal(0);
   protected readonly suggestedSites = [
     { name: 'NASA', url: 'https://www.nasa.gov' },
-    { name: 'Sony Music', url: 'https://www.sonymusic.com' },
     { name: 'Rolling Stone', url: 'https://www.rollingstone.com' },
     { name: 'PlayStation Blog', url: 'https://blog.playstation.com' },
     { name: 'TechCrunch', url: 'https://techcrunch.com' },

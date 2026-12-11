@@ -127,7 +127,7 @@
 
 .post-card {
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   border: 1px solid #ccc;
   text-decoration: none;
   color: inherit;
@@ -162,7 +162,7 @@
   flex: 1;
   min-width: 0;
   min-height: 220px;
-  border-top: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
 }
 
 .post-image-media {
@@ -215,6 +215,7 @@
 
   .post-image {
     border-top: 0;
+    border-bottom: 0;
     border-left: 1px solid #ccc;
   }
 

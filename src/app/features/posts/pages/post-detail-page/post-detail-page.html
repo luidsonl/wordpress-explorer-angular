@@ -1,5 +1,15 @@
 <section class="post-detail">
-  <a class="back-link" routerLink="/" [queryParams]="{ site: siteUrl(), page: page() }">Back to list</a>
+  <a
+    class="back-link"
+    routerLink="/"
+    [queryParams]="{
+      site: siteUrl(),
+      page: page(),
+      categories: categories() || null,
+      tags: tags() || null
+    }"
+    >Back to list</a
+  >
 
   @if (loading()) {
     <p class="status">Loading post...</p>

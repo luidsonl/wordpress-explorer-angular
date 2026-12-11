@@ -2,11 +2,17 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { WordPressPost } from '@core/models/post.model';
+import { WordPressTerm } from '@core/models/taxonomy.model';
 
 export interface PostsResponse {
   posts: WordPressPost[];
   total: number;
   totalPages: number;
+}
+
+export interface PostsFilters {
+  categories?: number[];
+  tags?: number[];
 }
 
 @Injectable({
@@ -15,13 +21,26 @@ export interface PostsResponse {
 export class WordpressApiService {
   constructor(private http: HttpClient) {}
 
-  getPosts(siteUrl: string, page: number = 1, perPage: number = 20): Observable<PostsResponse> {
+  getPosts(
+    siteUrl: string,
+    page: number = 1,
+    perPage: number = 20,
+    filters: PostsFilters = {}
+  ): Observable<PostsResponse> {
     const normalizedUrl = this.normalizeSiteUrl(siteUrl);
     const url = `${normalizedUrl}/wp-json/wp/v2/posts`;
-    const params = new HttpParams()
+    let params = new HttpParams()
       .set('per_page', String(perPage))
       .set('page', String(page))
       .set('_embed', '1');
+
+    if (filters.categories?.length) {
+      params = params.set('categories', filters.categories.join(','));
+    }
+
+    if (filters.tags?.length) {
+      params = params.set('tags', filters.tags.join(','));
+    }
 
     return this.http.get<WordPressPost[]>(url, { params, observe: 'response' }).pipe(
       map((response) => {
@@ -47,6 +66,22 @@ export class WordpressApiService {
     const params = new HttpParams().set('_embed', '1');
 
     return this.http.get<WordPressPost>(url, { params });
+  }
+
+  getCategories(siteUrl: string): Observable<WordPressTerm[]> {
+    const normalizedUrl = this.normalizeSiteUrl(siteUrl);
+    const url = `${normalizedUrl}/wp-json/wp/v2/categories`;
+    const params = new HttpParams().set('per_page', '100').set('orderby', 'name').set('order', 'asc');
+
+    return this.http.get<WordPressTerm[]>(url, { params });
+  }
+
+  getTags(siteUrl: string): Observable<WordPressTerm[]> {
+    const normalizedUrl = this.normalizeSiteUrl(siteUrl);
+    const url = `${normalizedUrl}/wp-json/wp/v2/tags`;
+    const params = new HttpParams().set('per_page', '100').set('orderby', 'name').set('order', 'asc');
+
+    return this.http.get<WordPressTerm[]>(url, { params });
   }
 
   private normalizeSiteUrl(siteUrl: string): string {

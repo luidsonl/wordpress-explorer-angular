@@ -25,7 +25,8 @@
   padding: 8px 12px;
 }
 
-.suggestions-summary {
+.suggestions-summary,
+.filters-summary {
   cursor: pointer;
 }
 
@@ -52,6 +53,55 @@
 .suggestion-url {
   font-size: 14px;
   word-break: break-all;
+}
+
+.filters {
+  border: 1px solid #ccc;
+  padding: 8px;
+}
+
+.filters .status {
+  margin-top: 8px;
+}
+
+.filter-group {
+  margin-top: 12px;
+}
+
+.filter-group-title {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.filter-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-item {
+  margin: 0;
+}
+
+.filter-button {
+  padding: 4px 8px;
+  border: 1px solid #999;
+  background: #fff;
+  cursor: pointer;
+}
+
+.filter-button-active {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+.clear-filters-button {
+  margin-top: 12px;
+  padding: 6px 10px;
 }
 
 .status {

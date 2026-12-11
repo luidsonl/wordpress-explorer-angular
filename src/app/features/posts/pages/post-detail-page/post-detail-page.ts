@@ -15,6 +15,8 @@ export class PostDetailPage implements OnInit {
   protected readonly error = signal('');
   protected readonly siteUrl = signal('');
   protected readonly page = signal(1);
+  protected readonly categories = signal('');
+  protected readonly tags = signal('');
 
   protected getPostImage(post: WordPressPost): string {
     return post._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? '';
@@ -32,6 +34,8 @@ export class PostDetailPage implements OnInit {
       const page = Number(this.route.snapshot.queryParamMap.get('page') ?? '1');
       this.siteUrl.set(siteUrl);
       this.page.set(Number.isFinite(page) && page > 0 ? page : 1);
+      this.categories.set(this.route.snapshot.queryParamMap.get('categories') ?? '');
+      this.tags.set(this.route.snapshot.queryParamMap.get('tags') ?? '');
 
       if (!siteUrl || !id) {
         this.error.set('Post not found. Go back and select a post.');
